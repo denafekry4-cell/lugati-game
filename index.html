@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لغتي هي هويتي</title>
+    <style>
+        body {
+            font-family: 'Tajawal', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            min-height: 100vh;
+        }
+        header {
+            background: #7b2cbf;
+            color: white;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .subtitle {
+            margin-top: -10px;
+            font-size: 18px;
+        }
+        .lang-switch {
+            margin-top: 10px;
+        }
+        .lang-switch button {
+            padding: 8px 20px;
+            margin: 5px;
+            background: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .lang-switch button:hover {
+            background: #f0f0f0;
+            transform: scale(1.05);
+        }
+        .card {
+            background: white;
+            margin: 20px auto;
+            padding: 30px;
+            width: 90%;
+            max-width: 450px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        input {
+            width: 85%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #7b2cbf;
+        }
+        .menu-btn, .lvl, .main-btn, .guest-btn, .back-btn {
+            padding: 14px 28px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        .menu-btn {
+            background: #5a189a;
+            color: white;
+            width: 80%;
+        }
+        .menu-btn:hover {
+            background: #7b2cbf;
+            transform: translateY(-2px);
+        }
+        .lvl.easy { 
+            background: #74c69d; 
+            color: white;
+            width: 70%;
+        }
+        .lvl.medium { 
+            background: #f8961e; 
+            color: white;
+            width: 70%;
+        }
+        .lvl.hard { 
+            background: #d62828; 
+            color: white;
+            width: 70%;
+        }
+        .lvl:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .word-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            font-size: 32px;
+            border-radius: 12px;
+            margin: 15px 0;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .hidden { 
+            display: none; 
+        }
+        .dragon-area {
+            background: linear-gradient(to bottom, #ff6b6b 0%, #ee5a6f 50%, #c44569 100%);
+            width: 100%;
+            height: 180px;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .dragon {
+            font-size: 80px;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 0;
+            transition: right 0.1s linear;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+        }
+        .main-btn {
+            background: #7b2cbf;
+            color: white;
+            width: 80%;
+        }
+        .main-btn:hover {
+            background: #9d4edd;
+        }
+        .guest-btn {
+            background: #6c757d;
+            color: white;
+            width: 80%;
+        }
+        .guest-btn:hover {
+            background: #5a6268;
+        }
+        .back-btn {
+            background: #dc3545;
+            color: white;
+            width: 80%;
+        }
+        .back-btn:hover {
+            background: #c82333;
+        }
+        .score-display {
+            font-size: 20px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .score-item {
+            font-weight: bold;
+        }
+        .score-value {
+            color: #7b2cbf;
+            font-size: 24px;
+        }
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 2px solid #eee;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>🌟 لغتي هي هويتي 🌟</h1>
+    <p class="subtitle">أتقن العربية من خلالنا</p>
+    <div class="lang-switch">
+        <button id="arBtn">العربية 🇸🇦</button>
+        <button id="enBtn">English 🇬🇧</button>
+    </div>
+</header>
+
+<!-- LOGIN CONTAINER -->
+<section id="loginSection" class="card">
+    <h2>🔐 تسجيل الدخول</h2>
+    <input type="email" id="email" placeholder="البريد الإلكتروني">
+    <input type="password" id="password" placeholder="كلمة المرور">
+    <button id="loginBtn" class="main-btn">دخول ✓</button>
+    <hr>
+    <button id="guestBtn" class="guest-btn">اللعب كضيف 👤</button>
+    <input type="text" id="guestName" placeholder="اكتب اسمك هنا" class="hidden"/>
+</section>
+
+<!-- MAIN MENU -->
+<section id="mainMenu" class="hidden">
+    <div class="card">
+        <h2>🎮 اختر لعبتك</h2>
+        <button class="menu-btn" onclick="showTypingGame()">⌨️ لعبة سرعة الكتابة</button>
+        <button class="menu-btn" onclick="showDragonGame()">🐉 لعبة التنين</button>
+        <button class="menu-btn" onclick="showSpeechGame()">🎤 لعبة اختبار النطق</button>
+    </div>
+</section>
+
+<!-- LEVEL SELECT -->
+<section id="levelSection" class="hidden">
+    <div class="card">
+        <h2>📊 اختر المستوى</h2>
+        <button onclick="startGame('beginner')" class="lvl beginner">🌱 مبتدئ</button>
+        <button onclick="startGame('easy')" class="lvl easy">😊 سهل</button>
+        <button onclick="startGame('medium')" class="lvl medium">🤔 متوسط</button>
+        <button onclick="startGame('hard')" class="lvl hard">🔥 صعب</button>
+        <button onclick="startGame('expert')" class="lvl expert">🏆 خبير</button>
+        <br>
+        <button onclick="returnToMenu()" class="back-btn">🔙 رجوع</button>
+    </div>
+</section>
+
+<!-- TYPING GAME -->
+<section id="typingGame" class="hidden card">
+    <h2>⌨️ لعبة سرعة الكتابة</h2>
+    <p>الكلمة:</p>
+    <h3 id="typingWord" class="word-box"></h3>
+    <input type="text" id="typingInput" placeholder="اكتب هنا" autofocus>
+    <div class="score-display">
+        <div class="score-item">⏱️ الوقت: <span id="typingTime" class="score-value">0</span>ث</div>
+        <div class="score-item">⭐ النقاط: <span id="typingScore" class="score-value">0</span></div>
+    </div>
+    <button onclick="returnToMenu()" class="back-btn">🔙 عودة للقائمة</button>
+</section>
+
+<!-- DRAGON GAME -->
+<section id="dragonGame" class="hidden card">
+    <h2>🐉 لعبة التنين</h2>
+    <div class="dragon-area">
+        <div id="dragonImg" class="dragon">🐲</div>
+    </div>
+    <h3 id="dragonWord" class="word-box"></h3>
+    <input type="text" id="dragonInput" placeholder="اكتب الكلمة قبل أن يقترب التنين" autofocus>
+    <div class="score-display">
+        <div class="score-item">❤️ الصحة: <span id="dragonHealth" class="score-value">5</span></div>
+        <div class="score-item">⭐ النقاط: <span id="dragonScore" class="score-value">0</span></div>
+    </div>
+    <button onclick="returnToMenu()" class="back-btn">🔙 عودة للقائمة</button>
+</section>
+
+<!-- SPEECH GAME -->
+<section id="speechGame" class="hidden card">
+    <h2>🎤 لعبة اختبار النطق</h2>
+    <p>انطق هذه الكلمة بوضوح:</p>
+    <h3 id="speechWord" class="word-box"></h3>
+    <button id="startSpeech" class="main-btn">🎙️ ابدأ النطق</button>
+    <div class="score-display">
+        <div class="score-item">⭐ النقاط: <span id="speechScore" class="score-value">0</span></div>
+    </div>
+    <button onclick="returnToMenu()" class="back-btn">🔙 عودة للقائمة</button>
+</section>
+
+<script>
+// قائمة الكلمات الشاملة
+const typingWords = [
+"قلم","كتاب","مدرسة","مكتبة","حديقة","شجرة","طفل","معلم","لغة","عربي",
+"حاسوب","طاولة","كرسي","نافذة","باب","سماء","قمر","شمس","نجمة","بحر",
+"ورقة","مطر","زهرة","بداية","نهاية","وقت","ساعة","دقيقة","ثانية","درب",
+"حدود","بلد","مدينة","شارع","سيارة","قطار","طائرة","سفينة","خريطة",
+"هاتف","إنترنت","لوحة","برنامج","موسيقى","صوت","قلب","عين","وجه","يد",
+"قدم","رأس","شعر","ضحك","حزن","فرح","عمل","كتابة","قراءة","درس",
+"كتابتي","تعليمي","مركز","علم","قصة","رواية","بيت","غرفة","سقف","جدار",
+"مطبخ","ماء","طعام","فاكهة","تفاحة","برتقال","موز","عنب","تمر","ليمون",
+"سوق","محل","مخبز","مطعم","قهوة","شاي","حليب","خبز","سكر","ملح",
+"صباح","مساء","ليل","نهار","اليوم","غدًا","أمس","أسبوع","شهر","سنة",
+"ملعب","رياضة","كرة","قدم","سلة","سباحة","جري","صحة","طبيب","دواء",
+"عينين","أذن","أنف","فم","كتف","ظهر","قوة","سرعة","تركيز","مهارة",
+"مستوى","تقدم","نقاط","لعبة","مرح","فوز","خسارة","تحدي","سرعة","كتابة",
+"صوتي","نطقي","كلمة","جملة","فقرة","معنى","مرادف","ضد","تعريف","وصف",
+"تنين","بركان","صخرة","نار","لهب","مغامرة","وحش","هجوم","دفاع","وقت",
+"اختبار","نتيجة","هدف","خطة","تطبيق","موقع","منصة","برمجة","شفرة","أكواد",
+"لوحة","زر","دخول","خروج","مستخدم","ضيف","ملف","متصفح","صفحة","رئيسية",
+"سهل","متوسط","صعب","مستحيل","سريع","بطيء","عشوائي","ترتيب","كتلة","قائمة",
+"تعليم","ممارسة","مهارة","تركيز","ذاكرة","نطق","كتابة","تحسين","تطوير","استماع",
+"ورد","زهر","نور","حياة","أمل","طموح","هدف","سعادة","صداقة","نجاح"
+];
+
+// تصنيف الكلمات حسب الطول - 5 مستويات
+const words = {
+    beginner: typingWords.filter(word => word.length <= 3),      // مبتدئ: كلمات قصيرة جداً
+    easy: typingWords.filter(word => word.length >= 4 && word.length <= 5),  // سهل
+    medium: typingWords.filter(word => word.length >= 6 && word.length <= 7), // متوسط
+    hard: typingWords.filter(word => word.length >= 8 && word.length <= 9),   // صعب
+    expert: typingWords.filter(word => word.length >= 10)         // خبير: كلمات طويلة جداً
+};
+
+let currentLevel = '';
+let currentUser = '';
+let currentGame = '';
+
+let typingScore = 0;
+let typingTime = 0;
+let typingTimer = null;
+
+let dragonScore = 0;
+let dragonHealth = 5;
+let dragonTimer = null;
+let dragonPosition = 0;
+
+let speechScore = 0;
+
+window.onload = function() {
+    document.getElementById('loginBtn').onclick = handleLogin;
+    document.getElementById('guestBtn').onclick = handleGuest;
+    document.getElementById('arBtn').onclick = () => switchLanguage('ar');
+    document.getElementById('enBtn').onclick = () => switchLanguage('en');
+    
+    document.getElementById('typingInput').onkeyup = checkTypingWord;
+    document.getElementById('dragonInput').onkeyup = checkDragonWord;
+    document.getElementById('startSpeech').onclick = startSpeechRecognition;
+};
+
+function handleLogin() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    if (email && password) {
+        currentUser = email.split('@')[0];
+        showMainMenu();
+    } else {
+        alert('الرجاء إدخال البريد الإلكتروني وكلمة المرور');
+    }
+}
+
+function handleGuest() {
+    const guestNameInput = document.getElementById('guestName');
+    
+    if (guestNameInput.classList.contains('hidden')) {
+        guestNameInput.classList.remove('hidden');
+    } else {
+        const name = guestNameInput.value.trim();
+        if (name) {
+            currentUser = name;
+            showMainMenu();
+        } else {
+            alert('الرجاء إدخال اسمك');
+        }
+    }
+}
+
+function showMainMenu() {
+    document.getElementById('loginSection').classList.add('hidden');
+    document.getElementById('mainMenu').classList.remove('hidden');
+}
+
+function showTypingGame() {
+    currentGame = 'typing';
+    document.getElementById('mainMenu').classList.add('hidden');
+    document.getElementById('levelSection').classList.remove('hidden');
+}
+
+function showDragonGame() {
+    currentGame = 'dragon';
+    document.getElementById('mainMenu').classList.add('hidden');
+    document.getElementById('levelSection').classList.remove('hidden');
+}
+
+function showSpeechGame() {
+    currentGame = 'speech';
+    document.getElementById('mainMenu').classList.add('hidden');
+    document.getElementById('levelSection').classList.remove('hidden');
+}
+
+function startGame(level) {
+    currentLevel = level;
+    document.getElementById('levelSection').classList.add('hidden');
+    
+    if (currentGame === 'typing') {
+        startTypingGame();
+    } else if (currentGame === 'dragon') {
+        startDragonGame();
+    } else if (currentGame === 'speech') {
+        startSpeechGame();
+    }
+}
+
+function startTypingGame() {
+    typingScore = 0;
+    typingTime = 0;
+    
+    document.getElementById('typingGame').classList.remove('hidden');
+    document.getElementById('typingScore').textContent = typingScore;
+    document.getElementById('typingTime').textContent = typingTime;
+    
+    setNewTypingWord();
+    startTypingTimer();
+}
+
+function setNewTypingWord() {
+    const wordList = words[currentLevel];
+    const randomWord = wordList[Math.floor(Math.random() * wordList.length)];
+    document.getElementById('typingWord').textContent = randomWord;
+    document.getElementById('typingInput').value = '';
+    document.getElementById('typingInput').focus();
+}
+
+function startTypingTimer() {
+    typingTimer = setInterval(() => {
+        typingTime++;
+        document.getElementById('typingTime').textContent = typingTime;
+    }, 1000);
+}
+
+function checkTypingWord(event) {
+    const input = event.target.value.trim();
+    const word = document.getElementById('typingWord').textContent;
+    
+    if (input === word) {
+        typingScore += 10;
+        document.getElementById('typingScore').textContent = typingScore;
+        setNewTypingWord();
+    }
+}
+
+function startDragonGame() {
+    dragonScore = 0;
+    dragonHealth = 5;
+    dragonPosition = 0;
+    
+    document.getElementById('dragonGame').classList.remove('hidden');
+    document.getElementById('dragonScore').textContent = dragonScore;
+    document.getElementById('dragonHealth').textContent = dragonHealth;
+    
+    setNewDragonWord();
+    startDragonMovement();
+}
+
+function setNewDragonWord() {
+    const wordList = words[currentLevel];
+    const randomWord = wordList[Math.floor(Math.random() * wordList.length)];
+    document.getElementById('dragonWord').textContent = randomWord;
+    document.getElementById('dragonInput').value = '';
+    document.getElementById('dragonInput').focus();
+    dragonPosition = 0;
+    updateDragonPosition();
+}
+
+function startDragonMovement() {
+    dragonTimer = setInterval(() => {
+        dragonPosition += 2;
+        updateDragonPosition();
+        
+        if (dragonPosition >= 100) {
+            dragonHealth--;
+            document.getElementById('dragonHealth').textContent = dragonHealth;
+            
+            if (dragonHealth <= 0) {
+                endDragonGame();
+            } else {
+                setNewDragonWord();
+            }
+        }
+    }, 100);
+}
+
+function updateDragonPosition() {
+    const dragon = document.getElementById('dragonImg');
+    dragon.style.right = dragonPosition + '%';
+}
+
+function checkDragonWord(event) {
+    const input = event.target.value.trim();
+    const word = document.getElementById('dragonWord').textContent;
+    
+    if (input === word) {
+        dragonScore += 10;
+        document.getElementById('dragonScore').textContent = dragonScore;
+        setNewDragonWord();
+    }
+}
+
+function endDragonGame() {
+    clearInterval(dragonTimer);
+    alert(`🎮 انتهت اللعبة!\n\n⭐ النقاط النهائية: ${dragonScore}\n\n${dragonScore >= 50 ? '🏆 ممتاز!' : '💪 حاول مرة أخرى!'}`);
+    returnToMenu();
+}
+
+function startSpeechGame() {
+    speechScore = 0;
+    document.getElementById('speechGame').classList.remove('hidden');
+    document.getElementById('speechScore').textContent = speechScore;
+    setNewSpeechWord();
+}
+
+function setNewSpeechWord() {
+    const wordList = words[currentLevel];
+    const randomWord = wordList[Math.floor(Math.random() * wordList.length)];
+    document.getElementById('speechWord').textContent = randomWord;
+}
+
+function startSpeechRecognition() {
+    // التحقق من دعم المتصفح
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    
+    if (!SpeechRecognition) {
+        alert('⚠️ المتصفح لا يدعم التعرف على الصوت.\n\n' +
+              '✅ يعمل على:\n' +
+              '• Google Chrome\n' +
+              '• Microsoft Edge\n' +
+              '• Safari (iOS)\n\n' +
+              '❌ لا يعمل على Firefox');
+        return;
+    }
+    
+    const recognition = new SpeechRecognition();
+    recognition.lang = 'ar-SA'; // اللغة العربية
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 3;
+    
+    const word = document.getElementById('speechWord').textContent;
+    const btn = document.getElementById('startSpeech');
+    
+    btn.textContent = '🎙️ استمع... تكلم الآن!';
+    btn.disabled = true;
+    btn.style.background = '#dc3545';
+    
+    recognition.onstart = function() {
+        console.log('بدأ التسجيل...');
+    };
+    
+    recognition.onresult = function(event) {
+        let found = false;
+        let allTranscripts = [];
+        
+        // فحص جميع البدائل
+        for (let i = 0; i < event.results[0].length; i++) {
+            const transcript = event.results[0][i].transcript.trim();
+            allTranscripts.push(transcript);
+            
+            // مقارنة مرنة
+            if (transcript === word || 
+                transcript.includes(word) || 
+                word.includes(transcript) ||
+                removeArabicDiacritics(transcript) === removeArabicDiacritics(word)) {
+                found = true;
+                break;
+            }
+        }
+        
+        if (found) {
+            speechScore += 10;
+            document.getElementById('speechScore').textContent = speechScore;
+            setNewSpeechWord();
+            alert('🎉 رائع! إجابة صحيحة ✓\n\nنقاطك: ' + speechScore);
+        } else {
+            alert(`❌ حاول مرة أخرى!\n\n` +
+                  `🎯 الكلمة المطلوبة: "${word}"\n` +
+                  `👂 سمعت: "${allTranscripts[0]}"\n\n` +
+                  `💡 نصيحة: انطق بوضوح وببطء`);
+        }
+        
+        btn.textContent = '🎙️ ابدأ النطق';
+        btn.disabled = false;
+        btn.style.background = '#7b2cbf';
+    };
+    
+    recognition.onerror = function(event) {
+        let errorMsg = '⚠️ حدث خطأ: ';
+        
+        switch(event.error) {
+            case 'no-speech':
+                errorMsg += 'لم أسمع صوتك. حاول مرة أخرى وتكلم بوضوح.';
+                break;
+            case 'audio-capture':
+                errorMsg += 'لا يمكن الوصول للميكروفون.\nتأكد من السماح بالوصول للميكروفون.';
+                break;
+            case 'not-allowed':
+                errorMsg += 'تم رفض الوصول للميكروفون.\nاضغط على أيقونة القفل بجانب العنوان وسمح بالميكروفون.';
+                break;
+            case 'network':
+                errorMsg += 'مشكلة في الاتصال بالإنترنت.';
+                break;
+            default:
+                errorMsg += event.error;
+        }
+        
+        alert(errorMsg);
+        btn.textContent = '🎙️ ابدأ النطق';
+        btn.disabled = false;
+        btn.style.background = '#7b2cbf';
+    };
+    
+    recognition.onend = function() {
+        btn.textContent = '🎙️ ابدأ النطق';
+        btn.disabled = false;
+        btn.style.background = '#7b2cbf';
+    };
+    
+    try {
+        recognition.start();
+    } catch (e) {
+        alert('⚠️ خطأ في بدء التسجيل: ' + e.message);
+        btn.textContent = '🎙️ ابدأ النطق';
+        btn.disabled = false;
+        btn.style.background = '#7b2cbf';
+    }
+}
+
+// دالة لإزالة التشكيل من الكلمات العربية
+function removeArabicDiacritics(text) {
+    return text.replace(/[\u064B-\u0652]/g, '');
+}
+
+function returnToMenu() {
+    if (typingTimer) clearInterval(typingTimer);
+    if (dragonTimer) clearInterval(dragonTimer);
+    
+    document.getElementById('typingGame').classList.add('hidden');
+    document.getElementById('dragonGame').classList.add('hidden');
+    document.getElementById('speechGame').classList.add('hidden');
+    document.getElementById('levelSection').classList.add('hidden');
+    
+    document.getElementById('mainMenu').classList.remove('hidden');
+}
+
+function switchLanguage(lang) {
+    if (lang === 'ar') {
+        document.body.dir = 'rtl';
+    } else {
+        document.body.dir = 'ltr';
+    }
+}
+</script>
+</body>
+</html>
